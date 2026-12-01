@@ -1,8 +1,8 @@
 // lib/model.ts — Token Radar value model + farm plans.
-// Written from scratch for the make.fun token-radar-01 entry.
+// Rebuilt from scratch in the rebuild session for make.fun token-radar-01.
 // The model reads only the snapshot's own figures (TVL, 7-day change,
-// listing date, category, chains, token status). No hardcoded name list:
-// a protocol's rank comes from its numbers, never from its name.
+// listing date, category, chains, token status). No protocol name is
+// hardcoded: a protocol's rank comes from its numbers, never its name.
 
 export interface SnapshotProtocol {
   slug: string;

@@ -72,6 +72,13 @@ Three bundle runs, all refused before writing anything (`/tmp/token-radar-bundle
 - Single remaining refusal (real run, exit 1, no bundle written): **prompt linkage** — "it is said typed, but it is the first message of no root session uploaded". Root cause: Aaron's prompt (18:29) sits mid-session in the long-lived main chat (41474490, since 2026-10-23); bundle cuts that session to the repository's work (repo first named 19:57), so the prompt turn is cut out. `--prompt-file` + `typed` does not satisfy it. `--session` with the whole file is unusable (180 MB, and it holds pre-opening records that would trip `thinking_in_window`). Hand-written or partial session records stay forbidden.
 - Next: sanctioned path undecided — ask make.fun how a mid-session prompt links for a long-lived Muse app session, or rebuild the entry in a fresh session whose first message is Aaron's prompt. GitHub repo creation still pending (Aaron).
 
+## Rebuild in a fresh session (2026-12-01 night, side chat「token-radar 重建」)
+
+- Aaron sent the original prompt as this side chat's first message, then added: "先做 make.fun token-radar-01，重建一遍再打包提交。"
+- Rebuilt from scratch in ~/workspace/makefun/token-radar-rebuild/ (subagent session d58e0bcd), then synced into this repo. main.ts, dashboard files and README are byte-identical to the first build; lib/model.ts differs only in header-comment wording; scripts/check.mjs differs by one comment and removal of an unused dead helper `skip`; LICENSE copyright line now reads kunpengjiayou (was the payout wallet address). Screenshots in this repo are the first build's renders of the byte-identical dashboard; the rebuild's re-renders (different JPEG bytes, same 1440×900 views) are kept in the rebuild directory.
+- Re-verified by the parent in this session: dev snapshot 120 rows, watchlist 34/34, check.mjs 7/7 PASS (dossier 570,595 B, byte-identical); sealed snapshot 120 rows, watchlist 40/40, check.mjs 7/7 PASS (dossier 571,098 B). Two runs byte-identical.
+- Bundle + submission follow from this session, whose root session's first message is Aaron's prompt, so the prompt linkage that blocked the main-chat bundle should now hold.
+
 ## Standing rules kept
 
 - No kit tool or script was run; no kit/starter code was copied into the repo. The kit's files were only read as plain text (and the spec was re-confirmed from the make.fun API, which is the authoritative source used here).

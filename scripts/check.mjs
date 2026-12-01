@@ -9,7 +9,7 @@
 // The dossier row is verified for byte-identity: the vendored kit library
 // (vendor/makefun-board.ts, the scorer's own file) rebuilds the dossier
 // from the output directory with the gate's exact caps and the bytes must
-// match dossier.json exactly (see DEVLOG.md).
+// match dossier.json exactly.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
@@ -28,7 +28,6 @@ function report(name, status, detail) {
 }
 function pass(name, detail) { report(name, "PASS", detail); }
 function fail(name, detail) { report(name, "FAIL", detail); }
-function skip(name, detail) { report(name, "SKIP", detail); }
 
 const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8"));
 const protocols = new Map(snapshot.protocols.map((p) => [p.slug, p]));
