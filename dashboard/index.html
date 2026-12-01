@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Pre-token Protocol Board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> TOKEN RADAR</div>
+  <h1>Protocols with no token — ranked by implied launch value</h1>
+  <p class="sub" id="meta">Loading snapshot…</p>
+</header>
+
+<main>
+  <section class="card" id="how">
+    <h2>How the radar works</h2>
+    <p>Every protocol on this board <strong>records no token</strong> in the snapshot (no gecko_id, no symbol). That is a record, not proof — a protocol may still have a token its record does not carry. The board ranks them by an <strong>implied launch value</strong>:</p>
+    <p class="formula">implied value = TVL × multiple × growth × age × category × chains × watchlist</p>
+    <ul>
+      <li><strong>multiple</strong> — smaller TVL gets a higher multiple (early-stage upside): 6 × (100M ÷ (TVL + 100M)) + 1.</li>
+      <li><strong>growth</strong> — 7-day TVL change, clamped to −60%…+300%, mapped to 0.8…2.0.</li>
+      <li><strong>age</strong> — days since listing, 1.0 at launch rising to 1.5 at three years: a protocol that has run for years with no token is overdue.</li>
+      <li><strong>category</strong> — a modest prior per category (0.7–1.25); <strong>chains</strong> — 2% per chain, capped at ten; <strong>watchlist</strong> — 1.15 for the snapshot’s watchlist.</li>
+    </ul>
+    <p class="note">The watchlist is a floor, never a ceiling: the board also ranks strong pre-token protocols below the $50M floor. Values are model estimates, not financial advice.</p>
+  </section>
+
+  <section class="card controls">
+    <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Min TVL <select id="minTvl">
+      <option value="0">Any</option>
+      <option value="50000000">$50M+</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+      <option value="1000000000">$1B+</option>
+    </select></label>
+    <label>View <select id="view">
+      <option value="board">Pre-token board</option>
+      <option value="launched">Already launched (reference)</option>
+    </select></label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="card" id="detail" hidden></section>
+
+  <section class="card tablewrap">
+    <table id="board">
+      <thead id="thead"></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <p>Snapshot as of <span id="asof"></span> · source: DefiLlama public API · floor $50,000,000 · <span id="footCount"></span></p>
+    <p>Implied values are estimates from public TVL figures. Do your own research; farming a protocol never guarantees a token or an airdrop.</p>
+  </footer>
+</main>
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
